@@ -1876,7 +1876,7 @@ const lineTrip=r=>`<div class="trip-head"><div class="trip-title">${esc(trip.a)}
 function quoteDetail(r){
  const price=fare(r,trip.car);
  return `<div class="sum-line"><div><strong>${carTypes[trip.car].name}, ${trip.back?'туда и обратно':'в одну сторону'}</strong>
- <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':`${r.km} км × ${rub(db.rates[trip.car])}${r.extra?' + '+rub(r.extra)+' надбавка за направление':''}`}${trip.back?')':''}<br>Платные дороги отдельно</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
+ <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':r.extra?'цена за машину целиком':`${r.km} км × ${rub(db.rates[trip.car])}`}${trip.back?')':''}<br>Платные дороги отдельно</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
 }
 function quote(){
  hideSuggestions();
