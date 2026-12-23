@@ -1582,9 +1582,9 @@ function mainHero(){
      <div class="hero-top"><div class="eyebrow">${miniNote}</div>${cityPick('on-dark')}</div>
      <h1>Из города<br>в город${tripLine}</h1>
      <div class="motto"><span>Быстро.</span> <span>Удобно.</span> <span>Надёжно.</span></div>
-     <p>От двери до двери, от 200 км</p>
+     <p>От двери до двери, от 100 км</p>
     </div>
-    <div class="book-slot">${booking()}<div class="mobile-range"><span>От двери до двери,<br>от 200 км</span>${messengers()}</div></div>
+    <div class="book-slot">${booking()}<div class="mobile-range"><span>От двери до двери,<br>от 100 км</span>${messengers()}</div></div>
    </div>
  </section>`;
 }
@@ -2476,7 +2476,7 @@ function pageEdit(id){
  <div class="form-pair"><label>Откуда<input name="a" placeholder="Москва" value="${esc(r.a)}" maxlength="50" required></label><label>Куда<input name="b" placeholder="Казань" value="${esc(r.b)}" maxlength="50" required></label></div>
  <label>Заголовок<input name="title" value="${esc(r.title)}" maxlength="72" placeholder="Такси в Казань" required></label>
  <label>Описание<textarea name="desc" maxlength="350" rows="3" placeholder="Где встречаете пассажиров, что взять с собой…" required>${esc(r.desc)}</textarea></label>
- <div class="form-triple"><label>Расстояние, км<input name="km" type="number" min="200" max="30000" step="1" value="${r.km}" required></label>
+ <div class="form-triple"><label>Расстояние, км<input name="km" type="number" min="100" max="30000" step="1" value="${r.km}" required></label>
  <label>В пути, мин<input name="min" type="number" min="1" max="50000" step="1" value="${r.min}" required></label>
  <label>Надбавка, ₽<input name="extra" type="number" min="0" max="999999" step="1" value="${r.extra}" required></label></div>
  ${errorBox}<div class="modal-actions sticky-actions">${action('close','Отмена','btn subtle')}${submit('Сохранить и открыть')}</div></form>`,'medium');
