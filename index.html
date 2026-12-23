@@ -1609,7 +1609,7 @@ function routesSection(){
  ${own.length?'':`<p class="city-empty">Готовых маршрутов из этого города пока нет. Нажмите «Свой маршрут», и диспетчер рассчитает поездку.</p>`}
  <div class="route-grid">${cards}</div>
  ${more.length?`<div class="more-routes"><b>Ещё ${cityFrom[city]?'из '+cityFrom[city]:'маршруты'}</b><ul>${more.map(r=>`<li><a href="${routeLink(r)}"><span>${esc(r.b)}</span><small>${r.km} км</small><strong>от ${rub(fare(r,0))}</strong></a></li>`).join('')}</ul></div>`:''}
- <p class="fine">Примеры стоимости за машину в одну сторону. Точный расчёт зависит от адресов и тарифа.</p>
+ <p class="fine">Примеры стоимости за машину в одну сторону, платные дороги отдельно. Точный расчёт зависит от адресов и тарифа.</p>
  </section>`;
 }
 function fleetDetails(i){
@@ -1671,7 +1671,7 @@ function footer(){
 }
 /* Преимущества словами заказчика. Удобства с тем же смыслом вынесены в значки и здесь не повторяются */
 const promises=[
- ['Фиксированная цена','Согласуем до выезда, в дороге она не меняется. Постоянным клиентам скидки.'],
+ ['Фиксированная цена','Согласуем до выезда, в дороге она не меняется. Платные дороги отдельно. Постоянным клиентам скидки.'],
  ['Индивидуальный трансфер','Без попутчиков и пересадок.'],
  ['Опытные водители','Пунктуальные и отдохнувшие.'],
  ['Чистые автомобили','Обслуженные и исправные.'],
@@ -1876,7 +1876,7 @@ const lineTrip=r=>`<div class="trip-head"><div class="trip-title">${esc(trip.a)}
 function quoteDetail(r){
  const price=fare(r,trip.car);
  return `<div class="sum-line"><div><strong>${carTypes[trip.car].name}, ${trip.back?'туда и обратно':'в одну сторону'}</strong>
- <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':`${r.km} км × ${rub(db.rates[trip.car])}${r.extra?' + '+rub(r.extra)+' надбавка за направление':''}`}${trip.back?')':''}</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
+ <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':`${r.km} км × ${rub(db.rates[trip.car])}${r.extra?' + '+rub(r.extra)+' надбавка за направление':''}`}${trip.back?')':''}<br>Платные дороги отдельно</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
 }
 function quote(){
  hideSuggestions();
