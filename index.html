@@ -1710,7 +1710,7 @@ function routePage(r){
  const fallback=[['pin','Место встречи','Укажите адрес подачи и время. Если вас встречают на вокзале или в аэропорту, добавьте номер поезда или рейса.'],['bag','Багаж','Предупредите о крупном багаже и детском кресле заранее. Подберём машину, в которой всем хватит места.']];
  const facts=r.t1?[['pin',r.t1,r.d1],['bag',r.t2,r.d2]]:fallback;
  return innerHero(r)+`<main>${steps([...facts,['calendar','Возвращение','Можно назначить обратную дату сразу или отметить, что вы уточните её после приезда.']], 'Детали поездки')}
- <section class="wrap route-table"><h2>Стоимость поездки</h2><p class="fine">Пример за всю машину в одну сторону${r.extra?' с надбавкой '+rub(r.extra)+' за направление':''}.</p><div class="rate-list">${fleetList.map(c=>action('quote-car',`${carPicture(c.i)}<b>${c.name}</b><span>${seats(c)}</span><strong>${rub(fare(r,c.i))}</strong>`,'rate-line',`data-id="${c.i}"`)).join('')}</div>
+ <section class="wrap route-table"><h2>Стоимость поездки</h2><p class="fine">Пример за всю машину в одну сторону, платные дороги отдельно.</p><div class="rate-list">${fleetList.map(c=>action('quote-car',`${carPicture(c.i)}<b>${c.name}</b><span>${seats(c)}</span><strong>${rub(fare(r,c.i))}</strong>`,'rate-line',`data-id="${c.i}"`)).join('')}</div>
  ${action('all-routes',icon('grid',18)+'Другие направления','btn subtle')}</section>${faq()}</main>`+footer();
 }
 function businessPage(){
@@ -1876,7 +1876,7 @@ const lineTrip=r=>`<div class="trip-head"><div class="trip-title">${esc(trip.a)}
 function quoteDetail(r){
  const price=fare(r,trip.car);
  return `<div class="sum-line"><div><strong>${carTypes[trip.car].name}, ${trip.back?'туда и обратно':'в одну сторону'}</strong>
- <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':r.extra?'цена за машину целиком':`${r.km} км × ${rub(db.rates[trip.car])}`}${trip.back?')':''}<br>Платные дороги отдельно</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
+ <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':r.extra?'Цена за машину целиком':`${r.km} км × ${rub(db.rates[trip.car])}`}${trip.back?')':''}<br>Платные дороги отдельно</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
 }
 function quote(){
  hideSuggestions();
