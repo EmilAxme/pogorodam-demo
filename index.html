@@ -1148,6 +1148,8 @@ dialog::backdrop{background:#010a18a3;backdrop-filter:blur(8px)}
  .hero-ride img{animation:none;transform:none}
  .van,.van-dash,.van .wheel-spin{animation:none!important}
 }
+/* Звёздочка у цены: платная дорога в стоимость не входит (Кирилл, 23.12) */
+.sum-line>b::after,.quote-option strong::after,.card-price::after,.more-routes strong::after,.route-meta>b::after,.rate-line strong::after,.dir-list strong::after{content:"*";font-weight:500;font-size:.85em;margin-left:1px;opacity:.75}
 </style>
 </head>
 <body>
@@ -1609,7 +1611,7 @@ function routesSection(){
  ${own.length?'':`<p class="city-empty">Готовых маршрутов из этого города пока нет. Нажмите «Свой маршрут», и диспетчер рассчитает поездку.</p>`}
  <div class="route-grid">${cards}</div>
  ${more.length?`<div class="more-routes"><b>Ещё ${cityFrom[city]?'из '+cityFrom[city]:'маршруты'}</b><ul>${more.map(r=>`<li><a href="${routeLink(r)}"><span>${esc(r.b)}</span><small>${r.km} км</small><strong>от ${rub(fare(r,0))}</strong></a></li>`).join('')}</ul></div>`:''}
- <p class="fine">Примеры стоимости за машину в одну сторону, платные дороги отдельно. Точный расчёт зависит от адресов и тарифа.</p>
+ <p class="fine">* Примеры стоимости за машину в одну сторону, без платных дорог. Точный расчёт зависит от адресов и тарифа.</p>
  </section>`;
 }
 function fleetDetails(i){
@@ -1671,7 +1673,7 @@ function footer(){
 }
 /* Преимущества словами заказчика. Удобства с тем же смыслом вынесены в значки и здесь не повторяются */
 const promises=[
- ['Фиксированная цена','Согласуем до выезда, в дороге она не меняется. Платные дороги отдельно. Постоянным клиентам скидки.'],
+ ['Фиксированная цена','Согласуем до выезда, в дороге она не меняется. Постоянным клиентам скидки.'],
  ['Индивидуальный трансфер','Без попутчиков и пересадок.'],
  ['Опытные водители','Пунктуальные и отдохнувшие.'],
  ['Чистые автомобили','Обслуженные и исправные.'],
@@ -1710,7 +1712,7 @@ function routePage(r){
  const fallback=[['pin','Место встречи','Укажите адрес подачи и время. Если вас встречают на вокзале или в аэропорту, добавьте номер поезда или рейса.'],['bag','Багаж','Предупредите о крупном багаже и детском кресле заранее. Подберём машину, в которой всем хватит места.']];
  const facts=r.t1?[['pin',r.t1,r.d1],['bag',r.t2,r.d2]]:fallback;
  return innerHero(r)+`<main>${steps([...facts,['calendar','Возвращение','Можно назначить обратную дату сразу или отметить, что вы уточните её после приезда.']], 'Детали поездки')}
- <section class="wrap route-table"><h2>Стоимость поездки</h2><p class="fine">Пример за всю машину в одну сторону, платные дороги отдельно.</p><div class="rate-list">${fleetList.map(c=>action('quote-car',`${carPicture(c.i)}<b>${c.name}</b><span>${seats(c)}</span><strong>${rub(fare(r,c.i))}</strong>`,'rate-line',`data-id="${c.i}"`)).join('')}</div>
+ <section class="wrap route-table"><h2>Стоимость поездки</h2><p class="fine">* Пример за всю машину в одну сторону, без платных дорог.</p><div class="rate-list">${fleetList.map(c=>action('quote-car',`${carPicture(c.i)}<b>${c.name}</b><span>${seats(c)}</span><strong>${rub(fare(r,c.i))}</strong>`,'rate-line',`data-id="${c.i}"`)).join('')}</div>
  ${action('all-routes',icon('grid',18)+'Другие направления','btn subtle')}</section>${faq()}</main>`+footer();
 }
 function businessPage(){
@@ -1862,7 +1864,7 @@ function paxDialog(){
 }
 function directory(){
  show('Все направления',`<label class="searchbar">${icon('search')}<input type="search" aria-label="Поиск по городам" placeholder="Найти город"></label>
- <div class="dir-list"></div><p class="fine">Не нашли свой маршрут? Введите адреса на главной, чтобы оставить заявку на расчёт.</p>${action('custom-trip','Другой маршрут','btn subtle fill')}`,'medium');
+ <div class="dir-list"></div><p class="fine">* Без платных дорог. Не нашли свой маршрут? Введите адреса на главной, чтобы оставить заявку на расчёт.</p>${action('custom-trip','Другой маршрут','btn subtle fill')}`,'medium');
  const inp=$('.searchbar input',modal);
  function filter(){
    const list=routes().filter(r=>norm(r.a+' '+r.b+' '+r.title).includes(norm(inp.value)));
@@ -1876,7 +1878,7 @@ const lineTrip=r=>`<div class="trip-head"><div class="trip-title">${esc(trip.a)}
 function quoteDetail(r){
  const price=fare(r,trip.car);
  return `<div class="sum-line"><div><strong>${carTypes[trip.car].name}, ${trip.back?'туда и обратно':'в одну сторону'}</strong>
- <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':r.extra?'Цена за машину целиком':`${r.km} км × ${rub(db.rates[trip.car])}`}${trip.back?')':''}<br>Платные дороги отдельно</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
+ <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':r.extra?'Цена за машину целиком':`${r.km} км × ${rub(db.rates[trip.car])}`}${trip.back?')':''}<br>* Без платных дорог</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
 }
 function quote(){
  hideSuggestions();
@@ -2598,7 +2600,7 @@ function catalogPage(){
  <div class="catalog-filters" role="group" aria-label="Категории маршрутов">${categories.map((s,i)=>action('category',s,'pill',`aria-pressed="${i===0}" data-idx="${i}"`)).join('')}</div>
  <div class="route-grid catalog-grid"></div>
  <aside class="catalog-more"><div><h2>Едете в другой город?</h2><p>Укажите адреса. Диспетчер уточнит маршрут и рассчитает стоимость поездки.</p></div>${action('catalog-choose','Свой маршрут','btn yellow')}</aside>
- <p class="fine">Примеры стоимости за машину в одну сторону. Точный расчёт зависит от адресов и тарифа.</p>
+ <p class="fine">* Примеры стоимости за машину в одну сторону, без платных дорог. Точный расчёт зависит от адресов и тарифа.</p>
  </main>${footer()}`;
 }
 function bindCatalog(){
