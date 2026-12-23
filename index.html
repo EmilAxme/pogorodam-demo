@@ -1291,7 +1291,9 @@ function matchRoute(a,b){
   return routes().find(r=>(norm(r.a)===A&&norm(r.b)===B)||(norm(r.b)===A&&norm(r.a)===B));
 }
 function destinations(){return [...new Set([...routes().flatMap(r=>[r.a,r.b]),'Запорожье','Херсон'])];}
-function fare(r,c){return r? r.km*db.rates[c]+r.extra : null;}
+/* Минимальный заказ: слова Кирилла 23.12, «от 100 км, минимальная сумма заказа 5000» */
+const minFare=5000;
+function fare(r,c){return r? Math.max(minFare,r.km*db.rates[c]+r.extra) : null;}
 const blankTrip=()=>({a:homeCity(),b:cityRoutes()[0]?.b||'',date:day(1),time:'10:00',pax:1,car:0,back:'',later:false,business:false});
 let trip=blankTrip();
 function carPicture(i){
@@ -1582,9 +1584,9 @@ function mainHero(){
      <div class="hero-top"><div class="eyebrow">${miniNote}</div>${cityPick('on-dark')}</div>
      <h1>Из города<br>в город${tripLine}</h1>
      <div class="motto"><span>Быстро.</span> <span>Удобно.</span> <span>Надёжно.</span></div>
-     <p>От двери до двери, от 100 км</p>
+     <p>От двери до двери, от 100 км.<br>Заводимся от ${rub(minFare)}</p>
     </div>
-    <div class="book-slot">${booking()}<div class="mobile-range"><span>От двери до двери,<br>от 100 км</span>${messengers()}</div></div>
+    <div class="book-slot">${booking()}<div class="mobile-range"><span>От 100 км,<br>заводимся от ${rub(minFare)}</span>${messengers()}</div></div>
    </div>
  </section>`;
 }
@@ -1872,7 +1874,7 @@ const lineTrip=r=>`<div class="trip-head"><div class="trip-title">${esc(trip.a)}
 function quoteDetail(r){
  const price=fare(r,trip.car);
  return `<div class="sum-line"><div><strong>${carTypes[trip.car].name}, ${trip.back?'туда и обратно':'в одну сторону'}</strong>
- <small>${trip.back?'2 × (':''}${r.km} км × ${rub(db.rates[trip.car])}${r.extra?' + '+rub(r.extra)+' надбавка за направление':''}${trip.back?')':''}</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
+ <small>${trip.back?'2 × (':''}${price===minFare?'минимальный заказ':`${r.km} км × ${rub(db.rates[trip.car])}${r.extra?' + '+rub(r.extra)+' надбавка за направление':''}`}${trip.back?')':''}</small></div><b>${rub(price*(trip.back?2:1))}</b></div>`;
 }
 function quote(){
  hideSuggestions();
